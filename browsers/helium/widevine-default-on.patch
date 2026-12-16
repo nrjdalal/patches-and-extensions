@@ -1,0 +1,11 @@
+Local patch (Widevine on by default): the owner's Widevine consent and every site's protected-content use default to granted, after Helium's drm-consent.patch; the settings toggle and per-site block list still turn it off.
+--- a/chrome/browser/chrome_content_browser_client.cc
++++ b/chrome/browser/chrome_content_browser_client.cc
+@@ -1639,1 +1639,1 @@
+-  registry->RegisterBooleanPref(prefs::kHeliumWidevineConsent, false);
++  registry->RegisterBooleanPref(prefs::kHeliumWidevineConsent, true);
+--- a/components/content_settings/core/browser/content_settings_registry.cc
++++ b/components/content_settings/core/browser/content_settings_registry.cc
+@@ -823,1 +823,1 @@
+-  Register(ContentSettingsType::HELIUM_DRM, "helium-drm", CONTENT_SETTING_ASK,
++  Register(ContentSettingsType::HELIUM_DRM, "helium-drm", CONTENT_SETTING_ALLOW,
