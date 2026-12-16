@@ -26,3 +26,17 @@ This file is a rebuild guide for an AI model. When a new Helium version breaks `
 3. Done when `rg -n "Local patch \(compact toolbar\)" chrome/browser/ui/views` finds the marker on each changed line and the edit matches the behaviour above. Leave builds to the caller: it compiles the changed files, builds Helium and screenshots the compact row with the compact layout and the minimal location bar on, so a centered hostname fails the check.
 
 A change outside the compact row and the compact address bar's text alignment is rejected.
+
+## Widevine on by default: `widevine-default-on.patch`
+
+The owner asked for Widevine (DRM playback) to be on from a profile's first start.
+
+- The build: `widevine-default-on.patch` turns the default on. The series lists it before `compact-toolbar.patch`, and `prepare.sh` gates each patch by a dry run (exit 6), so a new Helium version that breaks it stops the build rather than dropping it.
+- The profile fallback, which needs no rebuild, is two prefs written only while Helium is closed, after dated copies of `Local State` and `Preferences`:
+  - `Local State`: `helium.widevine_consent` = `true`
+  - `Preferences`: `profile.default_content_setting_values.helium_drm` = `1`
+- The check, in a throwaway profile:
+  1. Seed the services consent first: `helium.services.user_consented` = `true` with its `schema_version` = `1`. Without it, no CDM downloads.
+  2. Start Helium and wait for the Widevine CDM to download.
+  3. Restart once: on Linux a component-updated CDM loads only at the next browser start.
+  4. Play a DRM test stream. Done when it plays, and the two prefs above read back after a start of the owner's profile.
