@@ -94,3 +94,23 @@ Local patch (Widevine on by default): the owner's Widevine consent and every sit
 ```
 
 </details>
+
+## Video pop-out on a tab switch
+
+A playing video pops out into picture-in-picture when you switch tabs or cover the window, with no prompt; a site block still turns it off.
+
+```sh
+cp browsers/helium/video-pop-out.patch <helium-linux>/patches/local/
+echo "local/video-pop-out.patch" >> <helium-linux>/patches/series
+```
+
+The series order is widevine-default-on, video-pop-out, then compact-toolbar last.
+
+## macOS build
+
+[browsers/helium/macos/build.sh](browsers/helium/macos/build.sh) builds imputnet/helium-macos at a tag (default 0.23.3.1) with all three patches on an Apple Silicon Mac. It needs full Xcode 26 and about 130 GB free (HELIUM_MACOS_DIR can point at an external APFS volume).
+
+```sh
+nohup bash browsers/helium/macos/build.sh 0.23.3.1 --install > ~/helium-macos-build.log 2>&1 &
+```
+
