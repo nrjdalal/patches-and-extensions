@@ -2,54 +2,19 @@
 
 > Small source patches for apps built from source, each one readable in a minute.
 
-## 🧩 What's here
+The compact toolbar patch is tested on Helium 0.23.1.1. The Widevine patch is being built and checked on Helium 0.23.1.1.
 
-| Patch                                                                      | App    | What it changes                                                                                      |
-| -------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------- |
-| [`compact-toolbar.patch`](browsers/helium/compact-toolbar.patch)           | Helium | Tabs before the address bar in the compact layout, a narrower address bar, left-aligned address text |
-| [`widevine-default-on.patch`](browsers/helium/widevine-default-on.patch)   | Helium | Widevine (protected video playback) on by default                                                    |
+## Compact toolbar
 
-> [!NOTE]
-> Both patches are source-level: they apply to Helium's Chromium tree after Helium's own patches. Both were tested on Helium 0.23.1.1.
-
-## 🪟 Compact toolbar
-
-**TL;DR:** in Helium's **Compact** browser layout, the tabs sit right after the back, forward and reload buttons, and the address bar is narrower and stays left-aligned.
-
-### What it changes
-
-- The tabs sit right after the back, forward and reload buttons, before the address bar.
-- The address bar is narrower: 280 px in place of 350 px.
-- The address bar's text stays left-aligned, also with "Minimal URL in the address bar" on.
-
-The Classic, Dynamic and Vertical layouts stay as they are.
-
-> [!NOTE]
-> [`INTENT.md`](browsers/helium/INTENT.md) says the same in more detail, so the patch can be made again when a new Helium version breaks it.
-
-### Apply the compact toolbar
-
-With [helium-linux](https://github.com/imputnet/helium-linux):
+In Helium's compact layout, the tabs sit before a narrower, left-aligned address bar.
 
 ```sh
-# 1. copy the patch into helium-linux's local patches
-cp compact-toolbar.patch patches/local/compact-toolbar.patch
-
-# 2. list it last, so it applies after Helium's own patches
-echo "local/compact-toolbar.patch" >> patches/series
-
-# 3. build as usual
-```
-
-Or, in an already patched tree:
-
-```sh
-# apply to the Chromium source that Helium's patches are already on
-patch -p1 -d build/src < compact-toolbar.patch
+cp browsers/helium/compact-toolbar.patch <helium-linux>/patches/local/
+echo "local/compact-toolbar.patch" >> <helium-linux>/patches/series
 ```
 
 <details>
-<summary>the diff</summary>
+<summary>The diff</summary>
 
 ```diff
 --- a/chrome/browser/ui/views/toolbar/toolbar_view.cc
@@ -102,48 +67,17 @@ patch -p1 -d build/src < compact-toolbar.patch
 
 </details>
 
-## 🎬 Widevine on by default
+## Widevine on by default
 
-**TL;DR:** Helium's Widevine consent starts as given and its **Widevine DRM** site permission starts at allow, so protected video plays without asking first.
-
-### What it changes
-
-Helium's own `drm-consent.patch` puts Widevine, the DRM module that plays protected video, behind two gates. This patch flips the default of each:
-
-- **Widevine consent** (`helium.widevine_consent`): starts on, in place of off.
-- **Widevine DRM** site permission: each site may use Widevine by default, in place of "Sites can ask to use Widevine".
-
-Both stay under your control: "Allow sites to play protected content" in settings still turns protected content off, and "Don't allow sites to use Widevine" or a site you block still blocks it.
-
-> [!IMPORTANT]
-> Helium's own Widevine prompt says that installing Widevine means you agree to Google's terms of use, and that a site using Widevine can see which protected formats your device supports, which could help it fingerprint you. With this patch no site asks first, so read that here before you build.
-
-> [!NOTE]
-> Widevine still downloads through component updates, so keep them on in Helium services.
-
-### Apply the Widevine patch
-
-It applies after Helium's own patches, `drm-consent.patch` among them. With [helium-linux](https://github.com/imputnet/helium-linux):
+Helium plays protected video without asking first, and the settings toggle and a site block still turn it off.
 
 ```sh
-# 1. copy the patch into helium-linux's local patches
-cp widevine-default-on.patch patches/local/widevine-default-on.patch
-
-# 2. list it last, so it applies after drm-consent.patch
-echo "local/widevine-default-on.patch" >> patches/series
-
-# 3. build as usual
-```
-
-Or, in an already patched tree:
-
-```sh
-# apply to the Chromium source that Helium's patches are already on
-patch -p1 -d build/src < widevine-default-on.patch
+cp browsers/helium/widevine-default-on.patch <helium-linux>/patches/local/
+echo "local/widevine-default-on.patch" >> <helium-linux>/patches/series
 ```
 
 <details>
-<summary>the diff</summary>
+<summary>The diff</summary>
 
 ```diff
 Local patch (Widevine on by default): the owner's Widevine consent and every site's protected-content use default to granted, after Helium's drm-consent.patch; the settings toggle and per-site block list still turn it off.
