@@ -10,7 +10,7 @@ An update job builds each new Helium with these patches. It changes that line on
 
 In Helium's compact layout, the tabs sit before a narrower, left-aligned address bar.
 
-Tested: every build's toolbar row is compared with the saved picture.
+Tested: every Linux build's toolbar row is compared with the saved picture.
 
 ```sh
 cp browsers/helium/compact-toolbar.patch <helium-linux>/patches/local/
@@ -75,7 +75,7 @@ echo "local/compact-toolbar.patch" >> <helium-linux>/patches/series
 
 Helium plays protected video without asking first, and the settings toggle and a site block still turn it off.
 
-Tested: a protected test stream played in the build of 19 December 2026. [INTENT.md](browsers/helium/INTENT.md) has the steps.
+Tested: a protected test stream played in Helium 0.23.4.1 on 19 December 2026. [INTENT.md](browsers/helium/INTENT.md) has the steps.
 
 ```sh
 cp browsers/helium/widevine-default-on.patch <helium-linux>/patches/local/
