@@ -36,7 +36,7 @@ The owner asked for Widevine (DRM playback) to be on from a profile's first star
   - `Local State`: `helium.widevine_consent` = `true`
   - `Preferences`: `profile.default_content_setting_values.helium_drm` = `1`
 - The check, in a throwaway profile:
-  1. Seed the services consent first: `helium.services.user_consented` = `true` with its `schema_version` = `1`. Without it, no CDM downloads.
+  1. Seed the services consent first, in the profile's `Default/Preferences` (not `Local State`): `helium.services.enabled` = `true`, `helium.services.user_consented` = `true`, `helium.services.schema_version` = `1` and `helium.services.browser_updates` = `true`. Component updates read all four (`ShouldAccessComponentUpdateService` in `components/helium_services/helium_services_helpers.cc`); with any missing, `chrome://components` reads "Component updates are disabled" and no CDM downloads.
   2. Start Helium and wait for the Widevine CDM to download.
   3. Restart once: on Linux a component-updated CDM loads only at the next browser start.
   4. Play a DRM test stream. Done when it plays, and the two prefs above read back after a start of the owner's profile.

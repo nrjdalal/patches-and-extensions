@@ -2,11 +2,15 @@
 
 > Small source patches for apps built from source, each one readable in a minute.
 
-The compact toolbar patch is tested on Helium 0.23.1.1. The Widevine patch is being built and checked on Helium 0.23.1.1.
+The newest build with all three patches is Helium 0.23.4.1 for Linux.
+
+An update job builds each new Helium with these patches. It changes that line only after the browser starts and its toolbar row matches a saved picture.
 
 ## Compact toolbar
 
 In Helium's compact layout, the tabs sit before a narrower, left-aligned address bar.
+
+Tested: every Linux build's toolbar row is compared with the saved picture.
 
 ```sh
 cp browsers/helium/compact-toolbar.patch <helium-linux>/patches/local/
@@ -71,6 +75,8 @@ echo "local/compact-toolbar.patch" >> <helium-linux>/patches/series
 
 Helium plays protected video without asking first, and the settings toggle and a site block still turn it off.
 
+Tested: a protected test stream played in Helium 0.23.4.1 on 19 December 2026. [INTENT.md](browsers/helium/INTENT.md) has the steps.
+
 ```sh
 cp browsers/helium/widevine-default-on.patch <helium-linux>/patches/local/
 echo "local/widevine-default-on.patch" >> <helium-linux>/patches/series
@@ -99,6 +105,8 @@ Local patch (Widevine on by default): the owner's Widevine consent and every sit
 
 A playing video pops out into picture-in-picture when you switch tabs or cover the window, with no prompt; a site block still turns it off.
 
+Not tested yet: the patch is in the build, but nobody has checked the pop-out on a tab switch.
+
 ```sh
 cp browsers/helium/video-pop-out.patch <helium-linux>/patches/local/
 echo "local/video-pop-out.patch" >> <helium-linux>/patches/series
@@ -108,9 +116,9 @@ The series order is widevine-default-on, video-pop-out, then compact-toolbar las
 
 ## macOS build
 
-[browsers/helium/macos/build.sh](browsers/helium/macos/build.sh) builds imputnet/helium-macos at a tag (default 0.23.3.1) with all three patches on an Apple Silicon Mac. It needs full Xcode 26 and about 130 GB free (HELIUM_MACOS_DIR can point at an external APFS volume).
+[browsers/helium/macos/build.sh](browsers/helium/macos/build.sh) builds imputnet/helium-macos with all three patches on an Apple Silicon Mac, at the tag the script names or one you pass. It needs full Xcode 26 and about 130 GB free (HELIUM_MACOS_DIR can point at an external APFS volume). No Mac build has been checked yet.
 
 ```sh
-nohup bash browsers/helium/macos/build.sh 0.23.3.1 --install > ~/helium-macos-build.log 2>&1 &
+nohup bash browsers/helium/macos/build.sh --install > ~/helium-macos-build.log 2>&1 &
 ```
 
